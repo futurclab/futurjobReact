@@ -1,81 +1,64 @@
 import { useParams } from "react-router-dom";
 import usePagination from "../hooks/usePagination";
+import { getEntityConfig } from "../config/entities";
+import GetEntity from "../components/entities/GetEntity";
+import CrearEntidad from "../components/entities/CrearEntidad";
+import ErrorMessage from "../components/common/ErrorMessage";
+import NotFound from "./NotFound";
 
 /**
- * Página que muestra los registros de una entidad.
- *
- * Obtiene el nombre de la entidad de la URL y utiliza usePagination
- * para consultar sus registros de forma paginada.
- *
- * @returns {JSX.Element} Listado paginado de la entidad.
+ * Panel de administración de una entidad (/:entidad). Muestra el formulario para crear registros
+ * y el listado paginado, con cada registro en una tarjeta GetEntity. Si la entidad no está
+ * configurada, muestra la página 404.
+ * @returns {JSX.Element} Panel de la entidad.
  */
 function EntityList() {
   const { entidad } = useParams();
+  const config = getEntityConfig(entidad);
 
-  const {
-    page,
-    items,
-    totalPages,
-    totalElements,
-    isFirstPage,
-    isLastPage,
-    nextPage,
-    previousPage,
-    isLoading,
-    isFetching,
-    error,
-  } = usePagination(`/${entidad}`, 10);
+  const { page, items, totalPages, totalElements, isFirstPage, isLastPage, nextPage, previousPage, isLoading, isFetching, error } =
+    usePagination(config ? `/${config.path}` : null, 6);
 
-  if (isLoading) {
-    return <p>Cargando registros...</p>;
-  }
-
-  if (error) {
-    return (
-      <p className="error-message">
-        Error al cargar los registros:{" "}
-        {error.response?.data?.message || error.message}
-      </p>
-    );
-  }
+  if (!config) return <NotFound />;
 
   return (
-    <main>
-      <h1>Lista de {entidad}</h1>
-
-      <p>Total de registros: {totalElements}</p>
-
-      {items.length === 0 ? (
-        <p>No hay registros disponibles.</p>
-      ) : (
-        <section>
-          {items.map((item, index) => (
-            <article key={item.id ?? index}>
-              <pre>{JSON.stringify(item, null, 2)}</pre>
-            </article>
-          ))}
-        </section>
-      )}
-
-      <div>
-        <button onClick={previousPage} disabled={isFirstPage}>
-          Anterior
-        </button>
-
-        <span>
-          {" "}Página {page + 1} de {totalPages}{" "}
-        </span>
-
-        <button
-          onClick={nextPage}
-          disabled={isLastPage || totalPages === 0}
-        >
-          Siguiente
-        </button>
+    <section>
+      <div className="page-header">
+        <h1>{config.label}</h1>
+        <span className="page-subtitle">{totalElements} registros</span>
       </div>
 
-      {isFetching && <p>Actualizando registros...</p>}
-    </main>
+      <CrearEntidad entidad={entidad} fields={config.fields} />
+
+      {isLoading && <p className="page-message">Cargando registros...</p>}
+      <ErrorMessage error={error} />
+
+      {!isLoading && !error && items.length === 0 && (
+        <p className="page-message">No hay registros todavía.</p>
+      )}
+
+      <div className="entity-list">
+        {items.map((item) => (
+          <GetEntity key={item[config.idField]} entity={item} entidad={entidad} />
+        ))}
+      </div>
+
+      {totalPages > 1 && (
+        <div className="pagination">
+          <button type="button" className="btn btn-outline" onClick={previousPage} disabled={isFirstPage}>
+            Anterior
+          </button>
+          <span>
+            Página {page + 1} de {totalPages}
+          </span>
+          <button type="button" className="btn btn-outline" onClick={nextPage} disabled={isLastPage}>
+            Siguiente
+          </button>
+        </div>
+      )}
+
+      {isFetching && !isLoading && <p className="page-message">Actualizando...</p>}
+    </section>
   );
 }
 

@@ -1,0 +1,39 @@
+/* Layout del panel: cabecera, contenido, tarjetas y botones de las entidades */
+.app-header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.8rem 1.5rem;
+  background: var(--color-surface);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+.app-brand { font-weight: 700; font-size: 1.2rem; color: var(--color-primary); text-decoration: none; }
+.app-nav { display: flex; gap: 0.4rem; flex-wrap: wrap; justify-content: center; }
+.nav-link { padding: 0.4rem 0.8rem; border-radius: 8px; color: var(--color-text); text-decoration: none; font-weight: 600; }
+.nav-link:hover { background: var(--color-bg); }
+.nav-link.active { background: var(--color-primary); color: #fff; }
+.app-user { display: flex; align-items: center; justify-content: flex-end; gap: 0.8rem; font-weight: 600; }
+
+.app-content { max-width: 1100px; margin: 0 auto; padding: 1.5rem; }
+.page-header { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: 1rem; }
+.page-subtitle { color: var(--color-muted); }
+
+.entity-card { display: flex; flex-direction: column; gap: 0.6rem; box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06); }
+.entity-card h3 { margin: 0; }
+.entity-link { text-decoration: none; font-weight: 700; }
+.entity-fields { margin: 0; display: grid; gap: 0.3rem; }
+.entity-fields dt { font-size: 0.75rem; color: var(--color-muted); text-transform: uppercase; }
+.entity-fields dd { margin: 0; overflow-wrap: anywhere; }
+
+.btn-outline { background: transparent; border: 1px solid var(--color-primary); color: var(--color-primary); }
+.btn-outline:hover:not(:disabled) { background: var(--color-primary); color: #fff; }
+.btn-danger { background: #fee2e2; color: var(--color-error); align-self: flex-start; }
+.btn-danger:hover:not(:disabled) { background: var(--color-error); color: #fff; }
+
+@media (max-width: 800px) {
+  .app-header { grid-template-columns: 1fr; justify-items: center; }
+}

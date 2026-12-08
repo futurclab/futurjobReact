@@ -1,93 +1,66 @@
+import { Link } from "react-router-dom";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
-import { useNavigate } from "react-router-dom";
 import apiClient from "../../services/apiClient";
+import { getEntityConfig } from "../../config/entities";
+import ErrorMessage from "../common/ErrorMessage";
 
 /**
- * Componente que muestra un registro de una entidad en una tarjeta.
- *
- * Permite acceder a los detalles del registro y eliminarlo.
+ * Tarjeta que muestra un registro de una entidad. El nombre del registro es un enlace a su página
+ * de detalle (/:entidad/:id) y la tarjeta incluye el botón de borrar.
  *
  * @param {object} props Propiedades del componente.
- * @param {object} props.entity Datos del registro que se va a mostrar.
- * @param {string} props.entidad Nombre de la entidad a la que pertenece.
- * @returns {JSX.Element} Tarjeta con los datos del registro.
+ * @param {object} props.entity Datos del registro tal y como los devuelve la API.
+ * @param {string} props.entidad Nombre de la entidad (por ejemplo "centers").
+ * @returns {JSX.Element|null} Tarjeta del registro, o null si la entidad no está configurada.
  */
 function GetEntity({ entity, entidad }) {
-  const navigate = useNavigate();
   const queryClient = useQueryClient();
+  const config = getEntityConfig(entidad);
 
-  /**
-   * Mutación para eliminar un registro mediante la API.
-   */
+  /** Mutación que borra el registro y, al terminar, recarga los listados. */
   const deleteMutation = useMutation({
-    mutationFn: async () => {
-      await apiClient.delete(`/${entidad}/${entity.id}`);
-    },
-
-    onSuccess: () => {
-      // Actualiza los listados después de eliminar el registro.
-      queryClient.invalidateQueries({
-        queryKey: ["entities"],
-      });
-    },
+    mutationFn: () => apiClient.delete(`/${entidad}/${entity[config.idField]}`),
+    onSuccess: () => queryClient.invalidateQueries({ queryKey: ["entities"] }),
   });
 
-  /**
-   * Elimina el registro después de solicitar confirmación.
-   */
-  const handleDelete = () => {
-    const confirmed = window.confirm(
-      `¿Estás seguro de que quieres eliminar este registro?`
-    );
+  if (!config) return null;
 
-    if (confirmed) {
+  /** Pide confirmación y, si el usuario acepta, borra el registro. */
+  const handleDelete = () => {
+    if (window.confirm(`¿Seguro que quieres eliminar este registro de ${config.label}?`)) {
       deleteMutation.mutate();
     }
   };
 
-  // Busca un nombre para mostrar en la tarjeta.
-  const entityName =
-    entity.nombre ||
-    entity.name ||
-    entity.username ||
-    entity.email ||
-    `Registro ${entity.id}`;
-
   return (
     <article className="entity-card">
       <h3>
-        <span
-          className="entity-link"
-          role="link"
-          tabIndex={0}
-          onClick={() => navigate(`/${entidad}/${entity.id}`)}
-          onKeyDown={(event) => {
-            if (event.key === "Enter") {
-              navigate(`/${entidad}/${entity.id}`);
-            }
-          }}
-        >
-          {entityName}
-        </span>
+        <Link className="entity-link" to={`/${entidad}/${entity[config.idField]}`}>
+          {entity[config.titleField]}
+        </Link>
       </h3>
 
-      <p>ID: {entity.id}</p>
+      <dl className="entity-fields">
+        {config.fields
+          .filter((field) => field.name !== config.titleField)
+          .map((field) => (
+            <div key={field.name}>
+              <dt>{field.label}</dt>
+              <dd>{entity[field.name]}</dd>
+            </div>
+          ))}
+      </dl>
 
       <button
         type="button"
+        className="btn btn-danger"
         onClick={handleDelete}
         disabled={deleteMutation.isPending}
       >
         {deleteMutation.isPending ? "Eliminando..." : "Eliminar"}
       </button>
 
-      {deleteMutation.isError && (
-        <p className="error-message">
-          No se ha podido eliminar el registro:{" "}
-          {deleteMutation.error.response?.data?.message ||
-            deleteMutation.error.message}
-        </p>
-      )}
+      <ErrorMessage error={deleteMutation.error} />
     </article>
   );
 }

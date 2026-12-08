@@ -3,78 +3,83 @@ import { useQuery, keepPreviousData } from "@tanstack/react-query";
 import apiClient from "../services/apiClient";
 
 /**
- * Hook personalizado para gestionar la paginación de entidades.
+ * Hook personalizado que abstrae la paginación de un endpoint.
  *
- * Recibe la URL de un endpoint que devuelve un objeto Page de Spring.
+ * Soporta las dos formas en que puede responder la API:
+ * - Un objeto Page de Spring (`content`, `totalPages`, `totalElements`...): la paginación la hace
+ *   el servidor y el hook pide `?page=N&size=M` en cada cambio de página.
+ * - Una lista simple (array) con todos los registros: la paginación se hace en el navegador,
+ *   cortando la lista por páginas.
  *
- * @param {string} url URL del endpoint que devuelve los registros.
- * @param {number} size Número de registros que se mostrarán por página.
- * @returns {object} Página actual, registros, información de paginación
- * y funciones para avanzar o retroceder.
+ * @param {string|null} url URL del endpoint (por ejemplo "/centers"). Si es null no se consulta.
+ * @param {number} [size=10] Número de registros por página.
+ * @returns {{
+ *   page: number, items: Array, totalPages: number, totalElements: number,
+ *   isFirstPage: boolean, isLastPage: boolean, nextPage: Function, previousPage: Function,
+ *   isLoading: boolean, isFetching: boolean, error: Error|null
+ * }} Página actual (empieza en 0), registros de esa página, datos de paginación y métodos para
+ *   avanzar o retroceder.
  */
 function usePagination(url, size = 10) {
-  /**
-   * Número de página actual.
-   * Spring comienza a contar las páginas desde 0.
-   */
-  const [currentPage, setCurrentPage] = useState(0);
+  /** Página solicitada por el usuario. Se cuenta desde 0, como Spring. */
+  const [requestedPage, setRequestedPage] = useState(0);
 
-  /**
-   * Consulta los registros de la página actual utilizando React Query.
-   */
   const query = useQuery({
-    queryKey: ["entities", url, currentPage, size],
-
+    queryKey: ["entities", url, requestedPage, size],
     queryFn: async () => {
-      const { data } = await apiClient.get(url, {
-        params: {
-          page: currentPage,
-          size: size,
-        },
-      });
-
+      const { data } = await apiClient.get(url, { params: { page: requestedPage, size } });
       return data;
     },
-
     enabled: Boolean(url),
+    // Mantiene los datos de la página anterior mientras llega la siguiente (sin parpadeos).
     placeholderData: keepPreviousData,
   });
 
-  // Registros que devuelve Spring dentro de content.
-  const items = query.data?.content ?? [];
+  const data = query.data;
+  /** true si la API devolvió una lista completa en lugar de un Page de Spring. */
+  const isClientSide = Array.isArray(data);
 
-  // Comprueba si estamos en la primera o última página.
-  const isFirstPage = query.data?.first ?? true;
-  const isLastPage = query.data?.last ?? true;
+  let items = [];
+  let totalElements = 0;
+  let totalPages = 0;
+  let page = requestedPage;
 
-  /**
-   * Avanza a la siguiente página si todavía quedan registros.
-   */
+  if (isClientSide) {
+    totalElements = data.length;
+    totalPages = Math.ceil(totalElements / size);
+    // Si se borra el último registro de la última página, se retrocede a una página válida.
+    page = Math.min(requestedPage, Math.max(totalPages - 1, 0));
+    items = data.slice(page * size, page * size + size);
+  } else if (data) {
+    items = data.content ?? [];
+    // Spring puede enviar los totales en la raíz o dentro de "page", según su configuración.
+    totalPages = data.totalPages ?? data.page?.totalPages ?? 0;
+    totalElements = data.totalElements ?? data.page?.totalElements ?? 0;
+  }
+
+  const isFirstPage = page === 0;
+  const isLastPage = page + 1 >= totalPages;
+
+  /** Pasa a la página siguiente si existe. */
   const nextPage = () => {
-    if (query.data && !query.data.last) {
-      setCurrentPage((previousPage) => previousPage + 1);
-    }
+    if (!isLastPage) setRequestedPage(page + 1);
   };
 
-  /**
-   * Retrocede a la página anterior si no estamos en la primera.
-   */
+  /** Vuelve a la página anterior si existe. */
   const previousPage = () => {
-    if (query.data && !query.data.first) {
-      setCurrentPage((previousPage) => previousPage - 1);
-    }
+    if (!isFirstPage) setRequestedPage(page - 1);
   };
 
   return {
-    page: currentPage,
+    page,
     items,
-    totalPages: query.data?.totalPages ?? 0,
-    totalElements: query.data?.totalElements ?? 0,
+    totalPages,
+    totalElements,
     isFirstPage,
     isLastPage,
     nextPage,
     previousPage,
-    isLoading: query.isPending,
+    isLoading: query.isPending && Boolean(url),
     isFetching: query.isFetching,
     error: query.error,
   };

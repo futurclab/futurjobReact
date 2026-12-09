@@ -4,22 +4,18 @@ import { useMutation, useQueryClient } from "@tanstack/react-query";
 import apiClient from "../../services/apiClient";
 
 /**
- * Componente que muestra un formulario para crear una entidad.
- *
- * @param {object} props Propiedades del componente.
- * @param {string} props.entidad Nombre de la entidad que se va a crear.
- * @param {Array} props.fields Campos que tendrá el formulario.
- * @returns {JSX.Element} Formulario para crear una entidad.
+ * @param {object} props
+ * @param {string} props.entidad
+ * @param {Array} props.fields
+ * @returns {JSX.Element}
  */
 function CrearEntidad({ entidad, fields = [] }) {
   const queryClient = useQueryClient();
   const [formData, setFormData] = useState({});
 
   /**
-   * Actualiza el valor de un campo del formulario.
-   *
-   * @param {string} name Nombre del campo.
-   * @param {string} value Nuevo valor introducido.
+   * @param {string} name
+   * @param {string} value
    */
   const handleChange = (name, value) => {
     setFormData((previousData) => ({
@@ -40,9 +36,7 @@ function CrearEntidad({ entidad, fields = [] }) {
   });
 
   /**
-   * Envía los datos del formulario para crear la entidad.
-   *
-   * @param {Event} event Evento de envío del formulario.
+   * @param {Event} event
    */
   const handleSubmit = (event) => {
     event.preventDefault();

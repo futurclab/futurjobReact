@@ -1,26 +1,16 @@
 import axios from "axios";
 
 /**
- * Convierte cualquier error en un mensaje legible para mostrar al usuario (en rojo en los
- * formularios y listados).
- *
- * La API de Spring devuelve los errores en formato ProblemDetail:
- * `{ title, status, detail, errors? }`, donde `errors` solo aparece en los errores de validación
- * y es un objeto `{ campo: mensaje }`.
- *
- * @param {unknown} error Error recibido (normalmente un AxiosError de react-query).
- * @returns {string} Mensaje en español listo para mostrar.
+ * @param {unknown} error
+ * @returns {string}
  */
 export function getErrorMessage(error) {
   if (axios.isAxiosError(error)) {
-    // Sin respuesta: servidor apagado, sin red, CORS bloqueado o tiempo agotado.
     if (!error.response) {
       return "No se pudo conectar con el servidor. Inténtalo de nuevo en unos momentos.";
     }
 
     const { status, data } = error.response;
-
-    // Errores de validación: se unen los mensajes de cada campo.
     if (data?.errors && typeof data.errors === "object") {
       const messages = Object.values(data.errors).filter(Boolean);
       if (messages.length > 0) {
@@ -28,12 +18,10 @@ export function getErrorMessage(error) {
       }
     }
 
-    // Mensaje que envía el backend.
     if (typeof data?.detail === "string" && data.detail.trim() !== "") {
       return data.detail;
     }
 
-    // Mensajes por defecto según el código HTTP.
     switch (status) {
       case 400:
         return "Los datos enviados no son válidos.";

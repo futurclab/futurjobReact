@@ -7,9 +7,7 @@ import ErrorMessage from "../components/common/ErrorMessage";
 import NotFound from "./NotFound";
 
 /**
- * Página de detalle de un registro (/:entidad/:id). Consulta el registro con react-query y
- * muestra todos sus atributos con GetEntityCard. Si la entidad no está configurada, muestra 404.
- * @returns {JSX.Element} Detalle del registro.
+ * @returns {JSX.Element}
  */
 function EntityDetail() {
   const { entidad, id } = useParams();

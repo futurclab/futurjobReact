@@ -8,13 +8,8 @@ import NotFound from "../pages/NotFound";
 import Login from "../pages/auth/Login";
 import Register from "../pages/auth/Register";
 
-/**
- * Define todas las rutas de la aplicación.
- * - /login y /register son públicas.
- * - /, /:entidad y /:entidad/:id solo son accesibles para un administrador con sesión y se
- *   muestran dentro del Layout (con la cabecera).
- * - Cualquier otra ruta muestra la página 404.
- * @returns {JSX.Element} Conjunto de rutas.
+/**.
+ * @returns {JSX.Element}
  */
 function AppRoutes() {
   return (

@@ -1,17 +1,9 @@
-/**
- * Funciones para leer, guardar y borrar los tokens de sesión en el localStorage.
- * Se centralizan aquí para que ningún otro archivo toque el localStorage directamente.
- */
-
-/** Clave del localStorage donde se guarda el token de acceso (dura pocos minutos). */
 const ACCESS_TOKEN_KEY = "access_token";
 
-/** Clave del localStorage donde se guarda el token de refresco (dura varios días). */
 const REFRESH_TOKEN_KEY = "refresh_token";
 
 /**
- * Obtiene el token de acceso guardado.
- * @returns {string|null} El token, o null si no existe o el almacenamiento no está disponible.
+ * @returns {string|null}
  */
 export function getAccessToken() {
   try {
@@ -22,8 +14,7 @@ export function getAccessToken() {
 }
 
 /**
- * Obtiene el token de refresco guardado.
- * @returns {string|null} El token, o null si no existe o el almacenamiento no está disponible.
+ * @returns {string|null} 
  */
 export function getRefreshToken() {
   try {
@@ -34,9 +25,7 @@ export function getRefreshToken() {
 }
 
 /**
- * Guarda los tokens recibidos de la API. Si la respuesta no trae token de refresco,
- * se conserva el que ya había.
- * @param {{access_token: string, refresh_token?: string}} tokens Respuesta de login o refresh.
+ * @param {{access_token: string, refresh_token?: string}} tokens
  * @returns {void}
  */
 export function saveTokens({ access_token, refresh_token }) {
@@ -51,7 +40,6 @@ export function saveTokens({ access_token, refresh_token }) {
 }
 
 /**
- * Elimina ambos tokens del almacenamiento (cierre de sesión).
  * @returns {void}
  */
 export function clearTokens() {

@@ -1,10 +1,7 @@
 /**
- * Componente que muestra todos los atributos de una entidad
- * en una tarjeta de detalle.
- *
- * @param {object} props Propiedades del componente.
- * @param {object} props.entity Objeto con los datos de la entidad.
- * @returns {JSX.Element} Tarjeta con toda la información del registro.
+ * @param {object} props
+ * @param {object} props.entity
+ * @returns {JSX.Element}
  */
 function GetEntityCard({ entity }) {
   if (!entity) {

@@ -4,10 +4,7 @@ import { useAuth } from "../../hooks/useAuth";
 import ErrorMessage from "../../components/common/ErrorMessage";
 
 /**
- * Página de inicio de sesión. Formulario con React Hook Form; el error de la API (credenciales
- * incorrectas, usuario sin rol admin, servidor caído...) se muestra en rojo. Si el usuario ya
- * tiene sesión, redirige a la página que quería abrir (o al dashboard).
- * @returns {JSX.Element} Formulario de login.
+ * @returns {JSX.Element}
  */
 function Login() {
   const { isAuthenticated, login, isLoggingIn, loginError } = useAuth();

@@ -3,21 +3,17 @@ import { useAuth } from "../../hooks/useAuth";
 import { ENTITIES } from "../../config/entities";
 
 /**
- * Cabecera del panel: nombre de la app a la izquierda, enlaces de navegación de cada entidad en
- * el centro y, a la derecha, el usuario logueado con el botón de cerrar sesión.
- * @returns {JSX.Element} Cabecera de navegación.
+ * @returns {JSX.Element}
  */
 function Header() {
   const { user, logout } = useAuth();
   const navigate = useNavigate();
 
-  /** Cierra la sesión y lleva al usuario a la página de login. */
   const handleLogout = () => {
     logout();
     navigate("/login", { replace: true });
   };
 
-  /** Devuelve la clase CSS del enlace, marcando el que corresponde a la página actual. */
   const linkClass = ({ isActive }) => (isActive ? "nav-link active" : "nav-link");
 
   return (

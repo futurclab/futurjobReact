@@ -7,10 +7,7 @@ import ErrorMessage from "../components/common/ErrorMessage";
 import NotFound from "./NotFound";
 
 /**
- * Panel de administración de una entidad (/:entidad). Muestra el formulario para crear registros
- * y el listado paginado, con cada registro en una tarjeta GetEntity. Si la entidad no está
- * configurada, muestra la página 404.
- * @returns {JSX.Element} Panel de la entidad.
+ * @returns {JSX.Element}
  */
 function EntityList() {
   const { entidad } = useParams();

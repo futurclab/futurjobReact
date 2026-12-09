@@ -1,16 +1,8 @@
 import apiClient from "./apiClient";
-
 /**
- * Funciones de acceso a los endpoints de autenticación de la API de Spring.
- * Solo hacen la petición y devuelven los datos; el manejo del estado y de los errores
- * se hace en los hooks de react-query (useMutation / useQuery) que las llaman.
- */
-
-/**
- * Inicia sesión.
- * @param {{username: string, password: string}} credentials Credenciales del usuario.
+ * @param {{username: string, password: string}} credentials 
  * @returns {Promise<{token_type: string, access_token: string, expires_in: number,
- *   refresh_token: string, scope: string}>} Tokens devueltos por la API.
+ *   refresh_token: string, scope: string}>}
  */
 export async function login(credentials) {
   const { data } = await apiClient.post("/auth/login", credentials);
@@ -18,9 +10,8 @@ export async function login(credentials) {
 }
 
 /**
- * Registra un usuario nuevo.
- * @param {{username: string, email: string, password: string}} userData Datos del registro.
- * @returns {Promise<object>} Usuario creado (UserDto, sin contraseña).
+ * @param {{username: string, email: string, password: string}} userData
+ * @returns {Promise<object>}
  */
 export async function register(userData) {
   const { data } = await apiClient.post("/auth/register", userData);
@@ -28,8 +19,7 @@ export async function register(userData) {
 }
 
 /**
- * Obtiene el usuario autenticado (el del token guardado), incluido su rol en `userRolName`.
- * @returns {Promise<object>} UserDto del usuario actual.
+ * @returns {Promise<object>}
  */
 export async function getCurrentUser() {
   const { data } = await apiClient.get("/auth/me");

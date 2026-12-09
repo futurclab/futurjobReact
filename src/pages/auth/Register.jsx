@@ -5,10 +5,7 @@ import { register as registerRequest } from "../../services/authService";
 import ErrorMessage from "../../components/common/ErrorMessage";
 
 /**
- * Página de registro. Formulario con React Hook Form y reglas de validación; la petición se
- * hace con useMutation y cualquier error de la API se muestra en rojo. Las cuentas nuevas se
- * crean con rol USER, por lo que un administrador debe darles permisos para entrar al panel.
- * @returns {JSX.Element} Formulario de registro, o mensaje de éxito.
+ * @returns {JSX.Element}
  */
 function Register() {
   const mutation = useMutation({ mutationFn: registerRequest });
@@ -36,7 +33,6 @@ function Register() {
     );
   }
 
-  /** Envía a la API solo los campos que espera (sin la confirmación de contraseña). */
   const onSubmit = ({ username, email, password }) => {
     mutation.mutate({ username, email, password });
   };

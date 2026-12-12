@@ -1,4 +1,4 @@
-/* Layout del panel: cabecera, contenido, tarjetas y botones de las entidades */
+/* Layout del panel: cabecera, contenido, tarjetas, formularios y dashboard */
 .app-header {
   position: sticky;
   top: 0;
@@ -19,7 +19,7 @@
 .app-user { display: flex; align-items: center; justify-content: flex-end; gap: 0.8rem; font-weight: 600; }
 
 .app-content { max-width: 1100px; margin: 0 auto; padding: 1.5rem; }
-.page-header { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: 1rem; }
+.page-header { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: 1rem; flex-wrap: wrap; }
 .page-subtitle { color: var(--color-muted); }
 
 .entity-card { display: flex; flex-direction: column; gap: 0.6rem; box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06); }
@@ -28,12 +28,64 @@
 .entity-fields { margin: 0; display: grid; gap: 0.3rem; }
 .entity-fields dt { font-size: 0.75rem; color: var(--color-muted); text-transform: uppercase; }
 .entity-fields dd { margin: 0; overflow-wrap: anywhere; }
+.detail-card { max-width: 600px; padding: 1.5rem; background: var(--color-surface); border-radius: var(--radius); }
 
 .btn-outline { background: transparent; border: 1px solid var(--color-primary); color: var(--color-primary); }
 .btn-outline:hover:not(:disabled) { background: var(--color-primary); color: #fff; }
 .btn-danger { background: #fee2e2; color: var(--color-error); align-self: flex-start; }
 .btn-danger:hover:not(:disabled) { background: var(--color-error); color: #fff; }
 
+/* Formularios de crear y editar */
+.create-panel { margin-bottom: 1.5rem; display: flex; flex-direction: column; gap: 0.8rem; align-items: flex-start; }
+.form-card { width: 100%; max-width: 600px; padding: 1.5rem; background: var(--color-surface); border-radius: var(--radius); box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06); }
+.form-card h2 { margin: 0 0 1rem; font-size: 1.2rem; }
+.entity-form { display: flex; flex-direction: column; gap: 1rem; }
+.form-actions { display: flex; gap: 0.6rem; flex-wrap: wrap; }
+
+/* Dashboard */
+.dashboard-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 1rem; }
+.stat-card { display: flex; flex-direction: column; align-items: flex-start; gap: 0.5rem; padding: 1.2rem; background: var(--color-surface); border-radius: var(--radius); box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06); }
+.stat-card h2 { margin: 0; font-size: 1rem; color: var(--color-muted); }
+.stat-number { margin: 0; font-size: 2.4rem; font-weight: 700; color: var(--color-primary); }
+
 @media (max-width: 800px) {
   .app-header { grid-template-columns: 1fr; justify-items: center; }
 }
+
+/* Menús desplegables de la cabecera */
+.nav-group { position: relative; }
+/* Los grupos del menú son botones: se quita su aspecto por defecto, pero con menos prioridad
+   que ".nav-link.active" para que el grupo en el que estás conserve su fondo azul. */
+button.nav-link { background: none; border: 0; font: inherit; font-weight: 600; cursor: pointer; }
+.nav-menu {
+  position: absolute;
+  top: calc(100% + 0.3rem);
+  left: 0;
+  z-index: 20;
+  min-width: 190px;
+  display: flex;
+  flex-direction: column;
+  padding: 0.4rem;
+  background: var(--color-surface);
+  border-radius: 10px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.15);
+}
+.nav-menu a { padding: 0.5rem 0.7rem; border-radius: 6px; color: var(--color-text); text-decoration: none; font-weight: 600; }
+.nav-menu a:hover { background: var(--color-bg); }
+.nav-menu a.active { background: var(--color-primary); color: #fff; }
+
+/* Campos nuevos de los formularios */
+.entity-form select,
+.entity-form textarea {
+  padding: 0.65rem 0.8rem;
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  font: inherit;
+  background: #fff;
+}
+.entity-form select:focus,
+.entity-form textarea:focus { outline: 2px solid var(--color-primary); border-color: transparent; }
+.field-checkbox { display: flex; align-items: center; gap: 0.5rem; font-weight: 600; }
+.field-group { border: 1px solid var(--color-border); border-radius: 8px; padding: 0.6rem 0.8rem; margin: 0; }
+.field-group legend { padding: 0 0.3rem; font-size: 0.9rem; font-weight: 600; }
+.checkbox-group { display: flex; flex-wrap: wrap; gap: 0.4rem 1.2rem; }

@@ -1,3 +1,4 @@
+// Pantalla de inicio de sesión. Recoge las credenciales y utiliza el servicio de autenticación para acceder al panel.
 import { useForm } from "react-hook-form";
 import { Link, Navigate, useLocation } from "react-router-dom";
 import { useAuth } from "../../hooks/useAuth";

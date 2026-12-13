@@ -1,3 +1,4 @@
+// Protege las rutas privadas. Comprueba si hay una sesión válida y decide si permite entrar o redirige al usuario.
 import { Navigate, Outlet, useLocation } from "react-router-dom";
 import { useAuth } from "../hooks/useAuth";
 

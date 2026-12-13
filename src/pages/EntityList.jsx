@@ -7,14 +7,28 @@ import ErrorMessage from "../components/common/ErrorMessage";
 import NotFound from "./NotFound";
 
 /**
- * @returns {JSX.Element}
+ * Contenido del panel de una entidad: formulario para crear registros y listado paginado, con
+ * cada registro en una tarjeta GetEntity. Si la entidad no está configurada, muestra la página 404.
+ * @param {object} props Propiedades del componente.
+ * @param {string} props.entidad Nombre de la entidad (por ejemplo "centers").
+ * @returns {JSX.Element} Panel de la entidad.
  */
-function EntityList() {
-  const { entidad } = useParams();
+function EntityPanel({ entidad }) {
   const config = getEntityConfig(entidad);
 
-  const { page, items, totalPages, totalElements, isFirstPage, isLastPage, nextPage, previousPage, isLoading, isFetching, error } =
-    usePagination(config ? `/${config.path}` : null, 6);
+  const {
+    page,
+    items,
+    totalPages,
+    totalElements,
+    isFirstPage,
+    isLastPage,
+    nextPage,
+    previousPage,
+    isLoading,
+    isFetching,
+    error,
+  } = usePagination(config ? `/${config.path}` : null, 6);
 
   if (!config) return <NotFound />;
 
@@ -57,6 +71,17 @@ function EntityList() {
       {isFetching && !isLoading && <p className="page-message">Actualizando...</p>}
     </section>
   );
+}
+
+/**
+ * Panel de administración de una entidad (/:entidad). Usa la entidad de la URL como `key` del
+ * panel: así, al pasar de una entidad a otra, React crea un panel nuevo y no se arrastran la
+ * página, el formulario abierto ni los mensajes de éxito o de error de la entidad anterior.
+ * @returns {JSX.Element} Panel de la entidad indicada en la URL.
+ */
+function EntityList() {
+  const { entidad } = useParams();
+  return <EntityPanel key={entidad} entidad={entidad} />;
 }
 
 export default EntityList;

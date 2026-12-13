@@ -45,7 +45,10 @@ function EntityForm({
         <FormField key={field.name} field={field} register={register} error={errors[field.name]} />
       ))}
 
-      <ErrorMessage error={error} />
+      <ErrorMessage
+        error={error}
+        labels={Object.fromEntries(fields.map((field) => [field.name, field.label]))}
+      />
 
       <div className="form-actions">
         <button className="btn btn-primary" type="submit" disabled={isSubmitting}>

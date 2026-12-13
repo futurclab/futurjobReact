@@ -1,3 +1,4 @@
+// Centraliza el guardado, lectura y borrado de los tokens de autenticación en el almacenamiento local del navegador.
 const ACCESS_TOKEN_KEY = "access_token";
 
 const REFRESH_TOKEN_KEY = "refresh_token";

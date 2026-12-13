@@ -1,3 +1,4 @@
+// Agrupa las peticiones HTTP para consultar y gestionar los registros de las entidades.
 import apiClient from "./apiClient";
 
 /**

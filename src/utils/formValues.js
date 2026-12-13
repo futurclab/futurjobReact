@@ -44,7 +44,8 @@ export function buildValuesFromEntity(fields, entity) {
 
 /**
  * Prepara los valores del formulario para enviarlos a la API: convierte a número los campos
- * numéricos y desplegables, a lista de números los selectores múltiples y elimina los campos
+ * numéricos y los desplegables que cargan ids de la API (los de opciones fijas de texto se
+ * dejan como texto), a lista de números los selectores múltiples y elimina los campos
  * opcionales (`omitIfEmpty`) que estén vacíos.
  * @param {Array} fields Campos del formulario.
  * @param {object} data Valores tal y como los entrega React Hook Form.
@@ -54,7 +55,8 @@ export function normalizeValues(fields, data) {
   const result = { ...data };
   fields.forEach((field) => {
     const value = data[field.name];
-    if (field.type === "number" || field.type === "select") {
+    const isNumeric = field.type === "number" || (field.type === "select" && field.optionsFrom);
+    if (isNumeric) {
       result[field.name] = value === "" || value == null ? null : Number(value);
     } else if (field.type === "multiselect") {
       if (Array.isArray(value)) result[field.name] = value.map(Number);

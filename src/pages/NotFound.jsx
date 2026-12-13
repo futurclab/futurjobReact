@@ -1,3 +1,4 @@
+// Página que se muestra cuando la dirección solicitada no coincide con ninguna ruta de la aplicación.
 /**
  * @returns {JSX.Element}
  */

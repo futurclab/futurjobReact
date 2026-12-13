@@ -1,3 +1,4 @@
+// Crea el contexto de autenticación y proporciona sus datos al resto de componentes de React.
 import { useCallback, useEffect, useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { AuthContext } from "./authContextValue";

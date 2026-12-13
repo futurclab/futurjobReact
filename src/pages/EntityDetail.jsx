@@ -15,10 +15,12 @@ import NotFound from "./NotFound";
  * muestra todos sus atributos con GetEntityCard. El botón "Editar" cambia la tarjeta por un
  * formulario precargado; al guardar se hace un PUT y se actualiza la vista. Si la entidad no
  * está configurada, muestra la página 404.
+ * @param {object} props Propiedades del componente.
+ * @param {string} props.entidad Nombre de la entidad (por ejemplo "centers").
+ * @param {string} props.id Identificador del registro.
  * @returns {JSX.Element} Detalle y edición del registro.
  */
-function EntityDetail() {
-  const { entidad, id } = useParams();
+function EntityDetailContent({ entidad, id }) {
   const config = getEntityConfig(entidad);
   const queryClient = useQueryClient();
   const [isEditing, setIsEditing] = useState(false);
@@ -116,6 +118,16 @@ function EntityDetail() {
       {entity && !isEditing && <GetEntityCard entity={entity} entidad={entidad} />}
     </section>
   );
+}
+
+/**
+ * Página de detalle (/:entidad/:id). Usa entidad e id como `key`, de modo que al pasar a otro
+ * registro se reinicia el formulario de edición y los mensajes del anterior.
+ * @returns {JSX.Element} Detalle del registro indicado en la URL.
+ */
+function EntityDetail() {
+  const { entidad, id } = useParams();
+  return <EntityDetailContent key={`${entidad}/${id}`} entidad={entidad} id={id} />;
 }
 
 export default EntityDetail;

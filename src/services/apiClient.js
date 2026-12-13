@@ -1,3 +1,4 @@
+// Configura el cliente HTTP utilizado para comunicarse con el backend. Centraliza la dirección de la API y el tratamiento común de las peticiones.
 import axios from "axios";
 import {
   clearTokens,

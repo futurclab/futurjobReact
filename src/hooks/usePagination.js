@@ -1,3 +1,4 @@
+// Hook personalizado que reúne la lógica de paginación para reutilizarla en los listados.
 import { useState } from "react";
 import { useQuery, keepPreviousData } from "@tanstack/react-query";
 import apiClient from "../services/apiClient";

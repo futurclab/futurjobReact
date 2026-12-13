@@ -1,3 +1,4 @@
+// Agrupa las llamadas a la API relacionadas con el inicio de sesión, registro y gestión de la autenticación.
 import apiClient from "./apiClient";
 /**
  * @param {{username: string, password: string}} credentials 

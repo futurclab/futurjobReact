@@ -1,3 +1,4 @@
+// Declara las rutas de la aplicación y relaciona cada dirección URL con su página correspondiente.
 import { Routes, Route } from "react-router-dom";
 import ProtectedRoute from "./ProtectedRoute";
 import Layout from "../components/layout/Layout";

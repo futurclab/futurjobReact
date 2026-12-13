@@ -1,3 +1,4 @@
+// Pantalla de registro de usuario. Recoge los datos del formulario y solicita el alta al servicio correspondiente.
 import { useForm } from "react-hook-form";
 import { useMutation } from "@tanstack/react-query";
 import { Link } from "react-router-dom";

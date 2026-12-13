@@ -1,6 +1,6 @@
-# Futurclab Admin
+# Futurjob Admin
 
-Panel de administración web desarrollado con **React** para gestionar la información de Futurclab. La aplicación se comunica con una API REST desarrollada con Spring Boot y permite administrar diferentes entidades desde una interfaz sencilla e intuitiva.
+Panel de administración web desarrollado con **React** para gestionar la información de Futurjob. La aplicación se comunica con una API REST desarrollada con Spring Boot y permite administrar diferentes entidades desde una interfaz sencilla e intuitiva.
 
 ## Tecnologías utilizadas
 

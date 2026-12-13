@@ -1,11 +1,15 @@
 import AppRoutes from "./routes/AppRoutes";
+import { AuthProvider } from "./context/AuthContext";
 
 /**
- * Componente raíz de la aplicación.
- * @returns {JSX.Element} La app con sus rutas.
+ * @returns {JSX.Element}
  */
 function App() {
-  return <AppRoutes />;
+  return (
+    <AuthProvider>
+      <AppRoutes />
+    </AuthProvider>
+  );
 }
 
 export default App;

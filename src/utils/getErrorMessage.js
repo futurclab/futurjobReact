@@ -9,9 +9,11 @@ import axios from "axios";
  * y es un objeto `{ campo: mensaje }`.
  *
  * @param {unknown} error Error recibido (normalmente un AxiosError de react-query).
+ * @param {Object<string,string>} [fieldLabels={}] Etiquetas legibles de los campos del formulario
+ *   (por ejemplo { moderationStatus: "Estado de moderación" }) para los errores de validación.
  * @returns {string} Mensaje en español listo para mostrar.
  */
-export function getErrorMessage(error) {
+export function getErrorMessage(error, fieldLabels = {}) {
   if (axios.isAxiosError(error)) {
     // Sin respuesta: servidor apagado, sin red, CORS bloqueado o tiempo agotado.
     if (!error.response) {
@@ -20,9 +22,11 @@ export function getErrorMessage(error) {
 
     const { status, data } = error.response;
 
-    // Errores de validación: se unen los mensajes de cada campo.
+    // Errores de validación: cada mensaje va precedido del nombre del campo.
     if (data?.errors && typeof data.errors === "object") {
-      const messages = Object.values(data.errors).filter(Boolean);
+      const messages = Object.entries(data.errors)
+        .filter(([, message]) => Boolean(message))
+        .map(([field, message]) => `${fieldLabels[field] ?? field}: ${message}`);
       if (messages.length > 0) {
         return messages.join(". ");
       }
